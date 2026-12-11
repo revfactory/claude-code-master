@@ -138,6 +138,33 @@ claude-code-master/
 
 ## 배포
 
+### Cloudflare Pages (정적 호스팅)
+
+Node.js 22 환경에서 `npm ci` 후 `npm run build:static`을 실행하면 HTML, CSS, JS와 Pagefind 검색 인덱스가 `out/`에 생성됩니다. 빌드 마지막에 문서별 HTML, 검색 인덱스, 정적 파일과 Pages 무료 요금제 파일 제한을 검사합니다.
+
+[Cloudflare Pages 대시보드](https://dash.cloudflare.com/)에서 GitHub 저장소를 연결하고 다음 값을 설정합니다.
+
+| 항목 | 값 |
+| --- | --- |
+| 프로젝트 이름 | claudecode-master (사용 가능한 경우) |
+| Production branch | main (이 변경사항 병합 후) |
+| Framework preset | Next.js (Static HTML Export) |
+| Build command | npm run build:static |
+| Build output directory | out |
+| Root directory | 저장소 루트 |
+| NODE_VERSION | 22 |
+| NEXT_PUBLIC_SITE_URL | 실제 프로덕션 pages.dev 주소 |
+
+```bash
+npm ci
+NEXT_PUBLIC_SITE_URL=https://claudecode-master.pages.dev npm run build:static
+python3 -m http.server 8080 --directory out
+```
+
+브라우저에서 홈 화면, 개별 문서 직접 접속, 검색, 마크다운 다운로드, 테마 전환을 확인합니다. 프로젝트 이름이 다르면 실제 할당된 주소로 환경변수를 변경합니다. 기존 Netlify 주소는 새 배포가 확인될 때까지 유지합니다.
+
+### 기존 Netlify 배포
+
 이 프로젝트는 [Netlify](https://www.netlify.com/)에 배포되어 있습니다.
 
 `netlify.toml` 설정이 포함되어 있어 Netlify에 쉽게 배포할 수 있습니다.

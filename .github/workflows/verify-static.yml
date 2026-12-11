@@ -1,0 +1,25 @@
+name: Verify static documentation
+on:
+  push:
+    branches:
+      - hosting/cloudflare-pages
+  pull_request:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:static
+        env:
+          NEXT_PUBLIC_SITE_URL: https://claudecode-master.pages.dev
+          NEXT_TELEMETRY_DISABLED: '1'

@@ -8,7 +8,11 @@ import type { Metadata } from 'next'
 
 const GA_MEASUREMENT_ID = 'G-VXVWSZ20CG'
 
-const siteUrl = 'https://claudecode-master.netlify.app'
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.CF_PAGES === '1' ? process.env.CF_PAGES_URL : undefined) ||
+  'https://claudecode-master.netlify.app'
+).replace(/\/+$/, '')
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -46,8 +50,8 @@ export const metadata: Metadata = {
     images: [`${siteUrl}/everything-claude-coding.png`],
   },
   icons: {
-    icon: '/favicon.svg',
-    apple: '/everything-claude-coding.png',
+    icon: `${siteUrl}/favicon.svg`,
+    apple: `${siteUrl}/everything-claude-coding.png`,
   },
 }
 
