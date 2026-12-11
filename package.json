@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "build:static": "STATIC_EXPORT=1 next build && npx --yes pagefind@1.4.0 --site .next/server/app --output-path out/_pagefind && node scripts/verify-static.mjs",
+    "verify:static": "node scripts/verify-static.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.562.0",

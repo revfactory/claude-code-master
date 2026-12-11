@@ -6,6 +6,7 @@ const withNextra = nextra({
 })
 
 export default withNextra({
+  ...(process.env.STATIC_EXPORT === '1' ? { output: 'export' } : {}),
   images: {
     unoptimized: true,
   },
